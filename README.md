@@ -1,5 +1,7 @@
 # Pocket Desk
 
+[Open Pocket Desk](https://pocket-desk-two.vercel.app/)
+
 Manage tasks and monthly spending locally without an API key. For optional AI chat and adjusted forecasts with GPT-6 Luna through the OpenAI Responses API, each person supplies their own OpenAI Platform secret key with Responses write access and available API credit. A ChatGPT subscription or an agent ID alone cannot authorize requests. There is no shared key, database, account system or paid hosting dependency.
 
 ## Sample reports
@@ -77,7 +79,7 @@ The separate Python CLI keeps its original session-only lists, full conversation
 
 ## Deployment
 
-Vercel serves the static files in `docs/` using `vercel.json`. No build command, server or shared OpenAI key is required. For a separate deployment, import a fork into Vercel with the repository root as the project directory and use the Other preset.
+Run `vercel --prod` from a linked local project to publish updates. Vercel serves the static files in `docs/` using `vercel.json`. No build command, server or shared OpenAI key is required. For a separate deployment, import a fork into Vercel with the repository root as the project directory and use the Other preset.
 
 The interface takes visual inspiration from [Hallmark's Halftone theme](https://www.usehallmark.com/themes/halftone/). The bundled Ultra typeface is distributed under its [Apache 2.0 license](docs/ultra-license.txt).
 
