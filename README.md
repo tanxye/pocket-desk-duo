@@ -2,7 +2,7 @@
 
 Stanford CIPX 2026 Final Project (AI agent) completed using Python and Javascript.
 
-Watch Pocket Desk Duo Demo Explainer: https://youtu.be/wPxVuTp38Ys
+Watch Pocket Desk Duo Demo Explainer: https://youtu.be/F89NOygabOg
 
 Stanford CIPX 2026 certificate: https://codeinplace.stanford.edu/cipx/certificate/b2fbps
 
