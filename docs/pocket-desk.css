@@ -1,0 +1,360 @@
+/* Pocket Desk, inspired by Hallmark's Halftone theme. */
+@font-face{
+  font-family:Ultra;
+  src:url("./ultra-latin.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+  size-adjust:72%;
+}
+@font-face{
+  font-family:UltraCompact;
+  src:url("./ultra-latin.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+  size-adjust:70%;
+}
+:root{
+  color-scheme:light;
+  --paper:oklch(96.2% 0.032 94);
+  --stock:oklch(92.6% 0.046 92);
+  --shade:oklch(87.5% 0.058 90);
+  --ink:oklch(23% 0.040 38);
+  --type:oklch(33% 0.045 40);
+  --muted:oklch(44% 0.048 44);
+  --rule:oklch(78% 0.042 82);
+  --edge:oklch(58% 0.052 60);
+  --spot:oklch(54.5% 0.215 33);
+  --deep:oklch(46% 0.19 31);
+  --light:oklch(99% 0.013 94);
+  --display:Ultra,Georgia,serif;
+  --compact:UltraCompact,Georgia,serif;
+  --dots:radial-gradient(circle,var(--spot) 0 2.5px,transparent 2.8px) 0 0/10px 10px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1360px;padding:0 4% 48px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui}
+header,strong,nav,.bar,.storage,form,.record,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:20px 0}
+strong{font-size:22px;letter-spacing:-1px;margin-right:auto}
+i{background:var(--spot);color:var(--light);border-radius:3px;font:28px/44px system-ui;width:44px;text-align:center}
+button,input,select,textarea,a{font:inherit;color:inherit;background:var(--light);border:1px solid var(--edge);border-radius:3px;padding:10px;min-width:0}
+button,a{cursor:pointer;font-size:14px;font-weight:600;padding:9px 14px;text-decoration:none}
+button:hover,a:hover{background:var(--shade)}
+.primary,button[aria-pressed=true]{background:var(--spot);color:var(--light);border-color:var(--deep)}
+.primary:hover{background:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+.danger,.late{color:var(--deep)}
+label,small,span,p{font-size:14px}
+label{font-weight:600;display:block}
+label input:not([type=checkbox]),select{display:block;width:100%;margin-top:4px;font-size:16px;font-weight:400}
+input[type=checkbox]{accent-color:var(--deep);width:18px;height:18px;vertical-align:middle;cursor:pointer}
+p,small,#saving{color:var(--muted)}
+p{margin:6px 0 12px}
+details,section{padding:22px;border-radius:0;border:1px solid var(--rule);background:var(--paper);min-width:0}
+#guide{background:var(--stock);border-color:var(--rule);padding:16px 22px}
+summary{font-weight:650;cursor:pointer}
+
+em{font-style:normal;font-weight:650}
+.storage{margin-top:16px}
+#saving{display:block}
+.note{font-size:13px}
+nav{margin:20px 0 12px}
+nav button{border-radius:3px;padding:10px 18px}
+main{min-width:0}
+.bar{justify-content:space-between}
+h1,h2{font:normal 29px/1.2 var(--display);letter-spacing:0;margin:0}
+form{align-items:end;margin:14px 0}
+form label{min-width:0;flex:1 1 125px}
+form button{min-height:46px}
+.wide{flex-basis:100%}
+#overview{margin:16px 0;padding:16px;background:var(--stock);border-radius:3px}
+.metrics{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.metrics b{display:block;font-size:23px;overflow-wrap:anywhere}
+progress{display:block;width:100%;height:14px;accent-color:var(--spot);margin:6px 0}
+.late progress{accent-color:var(--deep)}
+.group{margin-top:10px;overflow-wrap:anywhere}
+.filters{border-top:1px solid var(--rule);padding:16px 0 6px}
+.filters input{flex:1}
+.filters select{width:auto;margin:0}
+.record{border-bottom:1px solid var(--rule);padding:12px 0}
+.record div:first-of-type{flex:1;min-width:110px;overflow-wrap:anywhere}
+.record small{display:block}
+.record.done b{text-decoration:line-through;color:var(--muted)}
+.actions{gap:6px;margin-left:auto}
+.actions button{font-size:13px;padding:7px 10px}
+#chat{height:clamp(200px,32vh,420px);overflow:auto;margin-top:16px;overflow-wrap:anywhere}
+.user,.answer,.tool{white-space:pre-wrap;width:fit-content;max-width:96%;padding:10px 14px;border-radius:3px;margin:6px 0}
+.user{margin-left:auto;background:var(--shade)}
+.tool{background:var(--stock);font:13px/1.5 monospace}
+#composer{align-items:center;margin-bottom:6px}
+textarea{flex:1;resize:vertical}
+#status{display:block;margin-bottom:18px}
+#key{width:100%;margin-top:4px}
+#privacy{margin-bottom:0;font-size:13px}
+
+@media(max-width:820px){main{display:block}.assistant{position:static;margin-top:16px}section,#guide{padding:16px}}
+@media(max-width:560px){header{gap:6px}strong{font-size:19px;flex-basis:100%}button,a,nav button{padding:9px 11px}h1,h2{font-size:25px}.filters input{flex-basis:100%}.storage label{flex-basis:100%}#saving{width:100%}.metrics b{font-size:20px}}
+#guide h2{font-size:28px}
+
+
+
+.assistant{position:static}
+#coach,#financeTip{margin-top:14px}
+blockquote{font:italic 16px/1.45 Georgia;margin:10px 0;padding:8px 12px;border-left:3px solid var(--spot);background:var(--stock)}
+.access{padding:14px;background:var(--stock);border:1px solid var(--rule);border-radius:3px;margin-top:12px}
+.access label{font-size:16px}
+.record .actions button,.copy{min-width:40px;min-height:40px}
+.copy{display:block;margin-top:8px}
+.plan{border-top:1px solid var(--rule);padding-top:12px;margin:12px 0;white-space:normal}
+.plan p{margin:10px 0 0}
+.plan button{display:block;margin-top:12px}
+.answer textarea{width:100%;height:120px}
+#key,#prompt,#search{font-size:16px}
+#records .record{column-gap:6px}
+#records .record .actions{flex-wrap:wrap}
+#records .record input{flex-shrink:0}
+@media(max-width:560px){
+
+ .record .actions{width:100%;justify-content:flex-end}
+ .record .actions button{min-height:44px;min-width:44px}
+
+
+ #entry label{min-width:0;max-width:100%}
+ #entry label:has([type=date]){flex-basis:160px}
+ .answer{max-width:100%;padding:6px}
+}
+#effort{display:flex;gap:10px;flex:1 1 100%;min-width:0}
+#effort label{min-width:0;flex:1}
+#quick{display:block;width:100%;margin:16px 0 12px;padding:14px;font-size:16px}
+#preview{background:var(--stock);border-radius:3px;padding:14px;overflow-wrap:anywhere}
+.plan details{padding:10px;border-radius:3px;margin-top:10px;max-height:240px;overflow:auto}
+.plan small{display:block;margin-top:10px}
+.plan button{width:100%;min-height:44px}
+/* AI workspace */
+.chatJump,#jump{background:var(--spot);color:var(--light);border-color:var(--deep);font-weight:650}
+.chatJump:hover,#jump:hover{background:var(--ink)}
+#assistant{border:2px solid var(--ink);scroll-margin-top:12px}
+.chatHead{display:flex;align-items:center;gap:14px;border-radius:3px;background:var(--ink);color:var(--light);padding:19px 22px;margin:-22px -22px 0}
+.eyebrow{letter-spacing:0;font-size:11px;color:var(--light);font-weight:700}
+#agent{font:400 23px/1.25 var(--display);margin:2px 0}
+#quick{border-color:var(--edge);color:var(--deep);background:var(--stock);padding:10px}
+#quick:hover{background:var(--shade)}
+#coach{margin:6px 0;border:0;padding:0;background:transparent;font-size:14px}
+#coach summary{color:var(--deep)}
+#coach[open] summary{margin-bottom:10px}
+.access{background:var(--light);border:0;padding:0}
+#key{background:var(--paper)}
+.conversation{overflow:hidden;background:var(--stock);border-radius:3px;border:1px solid var(--edge);margin-top:15px}
+#chat{position:relative;min-height:170px;max-height:min(50dvh,480px);padding:14px;margin:0;overscroll-behavior:contain}
+#chat .answer,#chat .user{max-width:94%;padding:12px 15px;font-size:15px;line-height:1.48;margin:5px 0 13px;white-space:pre-wrap}
+#chat .answer{border:1px solid var(--rule);background:var(--light);border-bottom-left-radius:3px}
+#chat .user{background:var(--ink);color:var(--light);border-bottom-right-radius:3px;margin-left:auto}
+#chat .answer::before,#chat .user::before{display:block;font-size:12px;font-weight:700;margin-bottom:5px;letter-spacing:.4px}
+#chat .answer::before{content:"Pockie";color:var(--deep)}
+#chat .user::before{content:"YOU";color:var(--light)}
+#chat .tool{padding:8px;font-size:12px;background:var(--stock)}
+#chat .copy{font-size:12px;min-height:32px;padding:5px 12px}
+.typing{font-size:14px;color:var(--type);padding:6px}
+#composer{border:2px solid var(--ink);background:var(--light);padding:6px;border-radius:3px;margin:0 9px 9px;gap:4px}
+#composer:focus-within{outline:2px solid var(--deep);outline-offset:2px}
+#prompt{border:none;outline:none;padding:6px;line-height:1.4}
+#send{border-radius:3px}
+#status{font-size:13px;margin:6px 0 12px}
+#draft .plan{padding:15px;background:var(--paper);border-radius:3px;border:1px solid var(--rule)}
+.eventList{max-height:280px;overflow:auto;margin:10px 0;border-radius:3px;background:var(--light);padding:0 12px}
+.eventList div{padding:10px 0;overflow-wrap:anywhere}
+.eventList div+div{border-top:1px solid var(--rule)}
+.eventList b{font-size:15px}
+.eventList small{margin:0 0 2px}
+.downloads{display:flex;gap:8px;flex-wrap:wrap}
+.downloads button{flex:1 1 135px}
+.revision{padding:10px;background:var(--shade);color:var(--ink);border-radius:3px}
+
+@media(max-width:820px){.chatHead{margin:-16px -16px 0;padding:16px}#chat{max-height:45dvh}}
+@media(max-width:560px){header strong{flex:1 1 auto}header{padding:12px 0}header #reset{font-size:13px}#agent{font-size:20px}#chat{padding:8px}#composer{margin:0 6px 6px}#send{padding:8px}#assistant{scroll-margin-top:4px}}
+
+.avatar{width:54px;height:54px;display:block;border-radius:50%;background:none}
+#chat .answer{position:relative;margin-left:48px;max-width:calc(100% - 48px);min-width:min(110px,65%)}
+#chat .answer::after{content:"";position:absolute;left:-48px;top:0;background:url("./pockie.svg?v=24") center/contain no-repeat;width:40px;height:40px}
+#chat .answer::before{font-size:14px;letter-spacing:0}
+#summaryText{white-space:pre-wrap;max-height:215px;overflow:auto}
+#copySummary{margin-top:10px;min-height:44px}
+#preview textarea{width:100%}
+.backupHelp{background:transparent;border:none;padding:8px 0 0;font-size:14px}
+.backupHelp ol{padding:14px 20px 14px 36px;background:var(--light);border-radius:3px;margin:8px 0}
+.backupHelp li+li{margin-top:6px}
+#home,#source{white-space:nowrap;text-overflow:ellipsis;padding-right:18px}
+#home{margin-bottom:4px}
+#finance{margin-top:14px}
+#fx{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:14px;background:var(--stock);border:1px solid var(--rule);border-radius:3px;min-width:0}
+#fx b,#fx small{width:100%;overflow-wrap:anywhere}
+#fx b{color:var(--deep)}
+#fx small{font-size:13px}
+#entry #sourceBox{flex:1 1 165px;max-width:100%}
+#limit label,#entry label{min-width:0}
+#records b,.metrics span{overflow-wrap:anywhere;max-width:100%}
+#records .record small{display:block}
+@media(max-width:560px){
+ #chat .answer{margin-left:38px;max-width:calc(100% - 38px)}
+ #chat .answer::after{width:32px;height:32px;left:-38px}
+ .avatar{width:46px;height:46px}
+ #limit label,#entry #sourceBox,#price{flex-basis:100%}
+ #limit button,#entry #add,#fx button{width:100%}
+ #fx label{flex-basis:100%}
+ .storage button{flex:1 1 110px;min-height:44px}
+ .storage .danger{flex-basis:100%}
+}
+/* Suggestions stay in the conversation while only the transcript scrolls. */
+#conversation{display:flex;flex-direction:column;scroll-margin:6px}
+#chat{flex:1 1 auto;min-height:96px;height:clamp(140px,34dvh,400px);max-height:42dvh;overflow:auto;overscroll-behavior:auto}
+#suggestions{padding:6px 10px 9px;background:var(--stock);border-top:1px solid var(--rule)}
+.suggestTop,.replyFooter{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.suggestTop{margin-bottom:5px}
+#suggestLabel,#cost,.replyFooter small,#estimateCost{font-size:12px}
+#cost{color:var(--muted)}
+#prompts{display:grid;gap:4px}
+.suggestion{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1px solid var(--edge);border-radius:3px;min-height:44px;padding:7px 10px;text-align:left;white-space:normal}
+.promptText{font-size:13px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.suggestion small{font-size:12px;color:var(--deep);font-weight:600;flex-shrink:0}
+.suggestion:hover{border-color:var(--deep);background:var(--paper)}
+#more{display:none}
+#composer{flex-shrink:0}
+#estimateCost:not(:empty){margin:0 12px 8px}
+.replyFooter{margin-top:9px}
+#chat .replyFooter .copy{margin:0}
+#pricing{font-size:13px;padding:0;border:0}
+#pricing summary{color:var(--type)}
+#status{margin-bottom:6px}
+@media(max-width:560px){
+ #suggestions{padding:6px}
+ .suggestion{padding:6px 8px;gap:4px;flex-wrap:wrap}
+ .promptText{flex:1 1 130px}
+ .suggestion small{font-size:11px}
+ #chat{height:31dvh;padding:7px}
+ #chat .answer,#chat .user{padding:10px}
+}
+@media(max-height:540px),(max-width:350px) and (max-height:640px){
+ #more:not([hidden]){display:block;padding:4px 10px;min-height:34px}
+ #prompts button:not(:first-child){display:none}
+ #chat{height:clamp(78px,32dvh,160px);min-height:65px}
+ #prompt{height:40px}
+ #composer{padding:3px;margin-bottom:4px}
+ #suggestLabel{display:none}
+}
+#financeReport{margin-top:20px;padding:18px;border-radius:3px;background:var(--paper);scroll-margin:12px}
+#financeReport label{margin-top:15px}
+#reportSummary{padding:12px;background:var(--stock);border-radius:3px;font-weight:600;overflow-wrap:anywhere}
+#reportNotes{width:100%;margin-top:6px;font-size:16px;resize:vertical}
+#financeReport small{display:block}
+#reportStatus{margin:12px 0;font-size:14px}
+#financeReport button{min-height:44px}
+#scheduleReview{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+#scheduleReview h2,#draft{margin-bottom:12px}
+#requestSchedule{margin:6px 0;max-width:100%}
+#scheduleReview small{display:block}
+#chat .answer button.primary{display:block;margin-top:10px;max-width:100%}
+#help{background:var(--stock);border-color:var(--rule);padding:0 20px}
+#help summary{padding:15px 0}
+
+@media(max-width:560px){
+ #financeReport{padding:12px}
+ #financeReport .downloads button{flex-basis:100%}
+ #financeReport h2{font-size:22px}
+}
+
+
+/* One dashboard and its conversation share the same page. */
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(375px,1.06fr);align-items:start;gap:18px}
+#jump{margin-left:auto}
+#saving{margin-right:auto}
+.starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.starts>div{border-top:2px solid var(--spot)}
+.starts>div+div{border-color:var(--spot)}
+h3{font-size:17px;margin:12px 0 6px}
+.starts ol,#help ol{padding-left:21px;margin:8px 0}
+.starts li,#help li{font-size:14px;color:var(--type);padding-left:3px}
+.starts li+li{margin-top:6px}
+li::marker{color:var(--deep);font-weight:700}
+#help{margin-top:20px;padding:0 15px;scroll-margin-top:12px}
+#help li+li{margin-top:12px}
+#help p{margin:14px 0}
+.actions button,.storage button,#desk button,#desk a{min-height:44px}
+#chatContext{color:var(--type)}
+#financeReport,#assistant{scroll-margin-top:12px}
+@media(max-width:820px){
+ main{display:block}
+ .starts{gap:16px}
+}
+@media(max-width:620px){
+ .starts{grid-template-columns:1fr}
+ #jump{margin-left:0}
+ .actions{margin-left:0}
+ #guide h2{font-size:24px}
+ #help{padding-inline:12px}
+}
+main > #help{grid-column:1/-1}
+
+.reportExcerpt{margin-top:12px;padding:12px;border-left:3px solid var(--spot);background:var(--stock);color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.reportExcerpt small{display:block;margin-top:6px}
+#draft .downloads strong{flex-basis:100%;overflow-wrap:anywhere}
+#plannerLocation{background:var(--stock);padding:12px;border-radius:3px;margin:12px 0}
+.zoneFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#plannerLocation label{display:block;min-width:0}
+#plannerLocation select,#pdfCity{width:100%;margin:4px 0 8px}
+#plannerLocation small{display:block;overflow-wrap:anywhere}
+#zoneInfo{color:var(--deep);font-weight:600}
+#forecastOption{margin:18px 0;border-block:1px solid var(--rule);padding:12px 0;overflow-wrap:anywhere}
+#forecastOption h3{margin:12px 0 6px}
+#forecastContext{display:block;width:100%;margin:5px 0;font-size:16px;resize:vertical}
+#forecastCost{padding:12px;background:var(--shade);color:var(--ink);font-weight:600;border-radius:3px}
+#aiResult{white-space:pre-line;margin-top:10px}
+@media(max-width:480px){.zoneFields{grid-template-columns:1fr;gap:0}}
+
+
+/* Printed rules and dot screens stay inside the original layout boxes. */
+header strong,h3{font-family:var(--display);font-weight:400;letter-spacing:0}
+header strong{color:var(--ink);letter-spacing:-.03em}
+h2{letter-spacing:-.029em}
+#title{letter-spacing:-.035em}
+#agent{letter-spacing:-.013em}
+.access{background:transparent}
+header i{border-radius:50%}
+#guide,main>section,#help{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-2px}
+#guide,.chatHead{position:relative}
+#guide{background:var(--stock);border-radius:0}
+#guide::after,.chatHead::after{
+  content:"";position:absolute;pointer-events:none;
+  background:var(--dots);
+  mask-image:linear-gradient(to right,transparent,currentColor);
+}
+#guide::after{top:0;right:0;height:48px;width:min(42%,440px)}
+.chatHead::after{inset:0 0 0 auto;width:min(24%,max(0px,100% - 420px))}
+
+.starts>div,.starts>div+div{border-color:var(--ink)}
+.starts h3,li::marker,#guideTitle{color:var(--deep)}
+#assistant,.chatHead,#overview,#financeReport,#plannerLocation,.conversation,#help,#fx,#preview,#draft .plan,#reportSummary,.reportExcerpt,.eventList,.revision{border-radius:0}
+#assistant{background:var(--paper)}
+#guide,main>section:first-child,#help{background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:100% 2px}
+.chatHead{background:var(--ink);color:var(--paper)}
+.eyebrow{color:var(--shade)}
+#quick{background:var(--stock);border-color:var(--ink);color:var(--ink)}
+#quick:hover,#quick:focus-visible{background:var(--shade)}
+#plannerLocation,#overview,#preview,#fx,#reportSummary,#financeReport{outline:1px solid var(--rule);outline-offset:-1px}
+#financeReport{background:var(--stock)}
+#reportSummary,#key,.eventList,#chat .answer,#composer{background:var(--light)}
+button,a{border-color:var(--ink);background:var(--paper)}
+button:hover,a:hover,.suggestion:hover{color:var(--deep);border-color:var(--deep);background:var(--stock)}
+.primary,button[aria-pressed=true],#jump,.chatJump{background:var(--spot);border-color:var(--deep);color:var(--light)}
+.primary:hover,button[aria-pressed=true]:hover,#jump:hover,.chatJump:hover{background:var(--deep);color:var(--light)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--deep);outline-offset:3px
+}
+#chat .user{background:var(--ink)}
+#chat .user::before{color:var(--shade)}
+#forecastCost,.revision{border-radius:0;outline:1px solid var(--deep);outline-offset:-1px}
+::selection{background:var(--ink);color:var(--paper)}
+@media(max-width:560px){.chatHead::after{width:max(0px,100% - 355px)}}
+@media(max-width:700px){#guide::after{width:calc(100% - 315px)}}
+@media(max-width:390px){.chatHead::after{width:10px}}
+
+@media(max-width:560px){header strong,#agent{font-family:var(--compact)}}

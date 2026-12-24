@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>Pockie, Pocket Desk’s little sprout bear</title>
+  <circle cx="40" cy="40" r="40" fill="#f7eccb"/>
+  <g stroke="#331d16" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#e14a2a" d="M40 25Q37 6 56 7Q57 22 40 20M40 20Q24 22 23 9Q38 6 40 20"/>
+    <g fill="#efb572">
+      <circle cx="18" cy="31" r="10"/><circle cx="62" cy="31" r="10"/>
+      <path d="M10 47C10 31 22 20 40 20S70 31 70 47Q70 70 40 70T10 47Z"/>
+    </g>
+    <path fill="#fff5d9" stroke="none" d="M14 48Q14 30 31 33Q40 37 49 33Q66 30 66 48Q66 66 40 66T14 48Z"/>
+    <path fill="none" d="M33 52q3 6 7 0q4 6 7 0"/>
+  </g>
+  <g fill="#331d16">
+    <ellipse cx="27" cy="44" rx="3.3" ry="4.5"/><ellipse cx="53" cy="44" rx="3.3" ry="4.5"/>
+    <path d="M36 48Q40 46 44 48Q44 51 40 53Q36 51 36 48"/>
+  </g>
+  <g fill="#ff9e85"><ellipse cx="22" cy="52" rx="5" ry="3"/><ellipse cx="58" cy="52" rx="5" ry="3"/></g>
+</svg>

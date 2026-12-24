@@ -1,0 +1,21 @@
+node_modules/
+.env*
+__pycache__/
+*.py[cod]
+.venv/
+.vercel/
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+# Private Pocket Desk backups and user exports
+pocket-desk-*.json
+pocket-desk-*.pdf
+pocket-desk-*.ics
+pocket-desk-*.csv
+tasks*.csv
+all-expenses*.csv
+
+# Only the two fictional showcase reports belong in the repository.
+!/pocket-desk-finance-sample.pdf
+!/pocket-desk-planner-sample.pdf

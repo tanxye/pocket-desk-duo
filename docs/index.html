@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.openai.com https://api.frankfurter.dev; base-uri 'none'; form-action 'none'">
+<title>Pocket Desk | Tasks and spending</title>
+<link rel="stylesheet" href="pocket-desk.css?v=24">
+<body>
+<header>
+  <strong><i aria-hidden="true">✳</i>Pocket Desk</strong>
+  <a href="#assistant" class="chatJump">✦ Chat with Pockie</a>
+  <button id="reset">Clear chat &amp; key</button>
+</header>
+  <section id="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">How to use Pocket Desk</h2>
+    <p>Planner and Finance tracker work independently. Both are free to use. AI chat and Pockie forecasts require your own paid OpenAI API key.</p>
+    <div class="starts">
+      <div id="plannerStart">
+        <h3>Planner</h3>
+        <ol>
+          <li>Select <b>Planner</b>. Check your country and time zone. Enter one task, estimate how long it will take and add a deadline if you have one.</li>
+          <li>Choose a rank and select <b>Add task</b>. Rank 1 is first. Move tasks with the arrows and tick them as you finish.</li>
+          <li>For a schedule, choose <b>Plan with Pockie</b>. Share your available hours, review the sessions and finalize your PDF and calendar file.</li>
+        </ol>
+      </div>
+      <div id="financeStart">
+        <h3>Finance tracker</h3>
+        <ol>
+          <li>Select <b>Finance tracker</b>. Choose your local currency and month, then set a budget if you want to track a limit.</li>
+          <li>Enter a category, amount, payment currency and date. Check the conversion and select <b>Add expense</b>.</li>
+          <li>Check your balance and category totals. Choose <b>Finance PDF</b> for a report, or discuss your spending with Pockie first.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<div class="storage">
+  <label><input type="checkbox" id="save"> Save on this device</label>
+  <span id="saving" role="status">Session only</span>
+  <button id="backup">Back up (.json)</button><button id="restore">Restore from JSON</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <button id="erase" class="danger">Erase data</button>
+</div>
+<details class="backupHelp">
+  <summary>How to back up and restore your records</summary>
+  <ol>
+    <li>Choose <b>Back up (.json)</b>. Look in Downloads or Files for <b>pocket-desk-planner-and-finance-tracker-YYYY-MM-DD.json</b>. This private file holds tasks, expenses, budgets, currency settings and saved rates.</li>
+    <li>Keep the file somewhere safe. To switch devices, transfer it to your other device. Back up any current records there first.</li>
+    <li>Open Pocket Desk, choose <b>Restore from JSON</b> and select the file. Review the counts before confirming. Restore replaces your records, clears chat and removes the key. It does not merge lists.</li>
+    <li>Turn on <b>Save on this device</b> to keep the restored records after refresh. CSV is for spreadsheets and cannot restore your data.</li>
+  </ol>
+</details>
+<p class="note">Anyone using this browser profile can read saved records. Backups and saved records exclude chats and keys.</p>
+<nav id="desk" aria-label="Utilities">
+  <button id="tasks" aria-pressed="true">Planner</button>
+  <button id="money" aria-pressed="false">Finance tracker</button>
+  <a href="#assistant" id="jump">Plan with Pockie</a>
+</nav>
+<main>
+  <section aria-label="Dashboard">
+  <div class="bar"><h2 id="title">Your tasks</h2><div class="actions"><button id="report" hidden>Finance PDF</button><button id="export">Export CSV</button></div></div>
+  <div id="plannerLocation">
+    <div class="zoneFields">
+      <label>Country or region<select id="country"></select></label>
+      <label>Time zone by city<select id="zone"></select></label>
+    </div>
+    <label>City on PDF (optional)<input id="pdfCity" maxlength="50" placeholder="Use the time zone city"></label>
+    <small id="zoneInfo" role="status"></small>
+    <small>Choose a city with your time zone. A custom city name changes the PDF label only.</small>
+  </div>
+  <div id="finance" hidden>
+    <label>My local currency<select id="home"></select></label>
+    <small id="homeNote">Your budget and totals use this currency.</small>
+    <form id="limit"><label>Month<input id="month" type="month" required></label>
+    <label><span id="budgetLabel">Monthly budget</span><input id="budget" type="number" min="0.01" step="0.01" max="999999999.99" placeholder="Optional"></label>
+    <button>Save budget</button></form>
+    <small>Clear the budget field and save to remove the limit.</small>
+  </div>
+  <div id="overview" aria-live="polite"></div>
+  <form id="entry">
+    <label class="wide"><span id="fieldName">Task</span><input id="name" required maxlength="200" placeholder="What needs doing?"></label>
+    <label id="rank">Rank · 1 is first<select id="position" required></select></label>
+    <div id="effort">
+      <label>Estimated time<input id="estimate" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" placeholder="Optional"></label>
+      <label>Unit<select id="unit"><option>hours</option><option>days</option><option>weeks</option><option>months</option><option>years</option></select></label>
+    </div>
+    <label id="price" hidden>Amount<input id="amount" type="number" min="0.01" step="0.01" max="999999999.99" placeholder="0.00"></label>
+    <label id="sourceBox" hidden>Paid in<select id="source"></select></label>
+    <label><span id="dateLabel">Due date</span><input id="date" min="1000-01-01" max="9999-12-31" type="date"></label>
+    <div id="fx" hidden>
+      <label><span id="rateLabel">Exchange rate</span><input id="rate" type="number" inputmode="decimal" step="any" min="0" placeholder="Enter rate"></label>
+      <button type="button" id="fetchRate">Get rate</button>
+      <b id="converted" role="status"></b>
+      <small id="rateStatus"></small>
+      <small>Frankfurter receives the currency pair and date only. Its reference rate may differ from your bank’s. Edit the rate to match your statement.</small>
+    </div>
+    <button class="primary" id="add">Add task</button><button type="button" id="cancel" hidden>Cancel</button>
+  </form>
+  <div class="bar filters"><input type="search" id="search" aria-label="Search records" placeholder="Search tasks">
+    <select id="filter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="open">Open</option><option value="late">Overdue</option><option value="done">Completed</option></select>
+  </div>
+  <div id="records"></div>
+
+</section>
+  <section aria-label="Chat" id="assistant" class="assistant">
+  <div class="chatHead">
+    <img class="avatar" src="pockie.svg?v=24" alt="" width="50" height="50">
+    <div><span class="eyebrow">POCKIE · AI ASSISTANT</span><h2 id="agent">Pockie, your planner</h2></div>
+  </div>
+  <button id="quick" class="primary">Start here · Quick summary (free)</button>
+  <p id="chatContext"></p>
+  <div id="preview" hidden><div id="summaryText"></div><button id="copySummary">Copy summary</button></div>
+  <details id="coach"><summary>How to plan with AI</summary>
+    <b>Turn your tasks into a schedule</b>
+    <p>Check the estimates in Planner. Enter your key to get a planning prompt for all open tasks. Tell the planner when you’re free, how much work remains and which deadlines are fixed.</p>
+    <blockquote>“I have two weeks to finish a course with eight lessons. I can study for 45 minutes at 7 pm on weekdays. Plan my sessions and leave time for review.”</blockquote>
+    <p>Ask for changes until the plan fits. Download the calendar file after selecting Finalize and import it to add the sessions to your calendar. Save the PDF for a printable checklist.</p>
+  </details>
+  <div id="financeTip" hidden>
+    <p>Ask Pockie to summarize your agreed goals, spending limits and next steps. Tap Add to report under Decisions and next steps, then review your notes below chat.</p>
+  </div>
+  <div class="access">
+    <label for="key">AI chat and Pockie forecasts require your OpenAI API key</label>
+    <input id="key" type="password" placeholder="Paste your full sk- key here" autocomplete="off" spellcheck="false" aria-describedby="privacy">
+    <p id="privacy">Pocket Desk never saves it. Each AI request sends it directly to OpenAI with relevant chat and records. Usage is billed to your key. Decline browser prompts to save it.</p>
+  </div>
+  <div class="conversation" id="conversation">
+    <div id="chat" role="log" aria-label="Chat messages" tabindex="0"></div>
+    <div id="suggestions" hidden>
+      <div class="suggestTop">
+        <b id="suggestLabel">Ask Pockie</b><span id="cost">Tap to send · paid</span>
+        <button type="button" id="more" aria-label="Show next suggestion">Next</button>
+      </div>
+      <div id="prompts"></div>
+    </div>
+    <form id="composer"><textarea id="prompt" rows="2" aria-label="Message your AI agent" placeholder="Message your planner…" maxlength="3000" required></textarea><button class="primary" id="send" disabled>Send ↑</button></form>
+    <small id="estimateCost"></small>
+  </div>
+  <small id="status" role="status">Loading agents…</small>
+  <details id="pricing">
+    <summary>How USD estimates work</summary>
+    <p>Suggestions send immediately using your key and include your open tasks or monthly totals. Before sending, estimates assume one request, approximate input size and 250 output tokens. Tool calls and longer answers can cost more.</p>
+    <p>Reply estimates use reported tokens for all requests in the turn at GPT-6 Luna standard rates. Your bill may differ. Quick summaries and file downloads are free.</p>
+  </details>
+  <section id="scheduleReview" aria-labelledby="scheduleTitle">
+    <h2 id="scheduleTitle">Planner PDF &amp; calendar (.ics)</h2>
+    <div id="draft" tabindex="-1" hidden></div>
+    <p id="scheduleHint">Once Pockie proposes dated sessions with start times and durations, review them here. Select Finalize to generate both downloads for free.</p>
+    <button id="requestSchedule">Draft a request for a complete schedule</button>
+    <small>Fills the message box. Sending uses your API key.</small>
+  </section>
+<section id="financeReport" aria-labelledby="reportTitle" tabindex="-1" hidden>
+  <h2 id="reportTitle">Review finance PDF</h2>
+  <p id="reportPeriod"></p>
+  <div id="reportSummary"></div>
+  <p>See what you spent, where your money went and how it added up. The PDF includes every expense for the month, even if you used a search filter.</p>
+  <p id="historySummary"></p>
+  <label><span id="targetLabel">Next monthly spending target</span><input type="number" id="target" inputmode="decimal" placeholder="Optional"></label>
+  <small>This comparison won’t change your saved budget.</small>
+  <label for="reportNotes">Decisions and next steps</label>
+  <textarea id="reportNotes" maxlength="6000" rows="7" placeholder="Include the parts of your conversation you agreed on, or write your own plan."></textarea>
+  <small>Only these notes appear in the decisions section. Check any figures from chat. Drafts stay in this tab until you refresh or clear chat.</small>
+  <div id="forecastOption" hidden>
+    <h3>Next month’s spending</h3>
+    <label><input id="includeForecast" type="checkbox"> Use my monthly average · Free</label>
+    <small id="forecastPreview"></small>
+    <h3>What does Pockie think I’ll spend?</h3>
+    <label for="forecastContext">What will change next month? (optional)</label>
+    <textarea id="forecastContext" rows="3" maxlength="600" placeholder="Any travel, new bills or one-time costs? Which expenses won’t repeat?"></textarea>
+    <small>You can paste plans from chat here. We send OpenAI this text, your monthly totals, your biggest spending categories and their totals, and your goal. We leave out your full chat and individual purchases.</small>
+    <p id="forecastCost" aria-live="polite"></p>
+    <label><input id="aiForecast" type="checkbox" aria-describedby="forecastCost"> Include Pockie’s forecast</label>
+    <div id="aiResult" role="status"></div>
+  </div>
+  <div id="reportStatus" role="status"></div>
+  <div class="downloads"><button id="finalFinance" class="primary">Finalize PDF · Free</button><button id="downloadFinance" hidden>Download PDF</button></div>
+</section>
+</section>
+  <details id="help">
+    <summary id="helpTitle">In-depth step-by-step guide · Planner</summary>
+    <div id="plannerHelp">
+      <ol>
+        <li><b>Check your time zone.</b> Planner starts with your device time zone. Choose the country and city whose clock you want to use. If your city is missing, choose a city with the same clock and daylight saving rules, then enter your city for the PDF. Changing zones clears the previous schedule. Ask Pockie to plan again.</li>
+        <li><b>Capture one task.</b> In Planner, name a specific action such as “Finish course module 1”. Estimate the effort in hours or the time span in days, weeks, months or years. The due date is optional.</li>
+        <li><b>Decide what comes first.</b> Set rank 1 for your first task or keep the suggested rank to append it. Select Add task. Use ↑ and ↓ to move it one place, or Edit to select a new rank, estimate or deadline.</li>
+        <li><b>Track progress.</b> Tick a task to finish it. Untick it to return it to the end of the open list. Search by name or filter by status. Counts and Export CSV cover all tasks, even when filtered.</li>
+        <li><b>Review for free.</b> Choose Plan with Pockie to jump to the planner chat. Quick summary shows ranked open tasks and deadlines. Copy summary saves the text to your clipboard.</li>
+        <li><b>Build a schedule.</b> For AI chat, enter your key. Try “I can study for 45 minutes on weekday evenings at 7. Plan eight lessons over two weeks and leave Friday for review.” Include fixed commitments because Pockie cannot see your calendar.</li>
+        <li><b>Check and export.</b> Ask for a full revised plan with dates, start times and durations. If you only see a written plan, use Draft a request below chat and send it. Check the local times in Latest schedule. If a session ends late, ask for a shorter plan. To allow an exception for that proposal only, fill in the exception request and send it in chat. Finalize prepares a printable PDF and an .ics file. Open the .ics attachment in iPhone Mail or import it with a compatible calendar app. For Google Calendar, import on a computer and sync your phone. Import once to avoid duplicates.</li>
+      </ol>
+    </div>
+    <div id="financeHelp">
+      <ol>
+        <li><b>Set the currency first.</b> In Finance tracker, select My local currency. The default is SGD. Back up before changing currency on existing records because one conversion rate applies across months.</li>
+        <li><b>Choose a month.</b> Enter a monthly limit and select Save budget. Leave the field blank and save to remove it. Expenses work without a budget.</li>
+        <li><b>Record a purchase.</b> Enter a category such as transport, the original amount, Paid in currency and purchase date. Check the reference rate or enter your bank’s rate. Select Add expense. A date in another month opens that month.</li>
+        <li><b>Check the figures.</b> Review total spending, the balance and each category’s share. Search by category and use Edit or Delete to fix entries. Search does not change totals. Export CSV includes all months.</li>
+        <li><b>Discuss spending.</b> Select Ask Pockie to jump to the spending chat. Check the month shown. Quick summary and Copy summary are free. With a key, try “Summarize my biggest expenses and suggest two changes for next month.” Use the form for foreign-currency entries.</li>
+        <li><b>Compare spending.</b> Once you have expenses for two months, you can use your monthly average for free or ask Pockie what you might spend next month. Both use up to six months. If you forgot to add a purchase, the average may be too low.</li>
+        <li><b>Ask Pockie.</b> Enter your key above chat. Tell Pockie about new bills or plans, such as a trip. Read the price in US dollars before checking Include Pockie’s forecast. Checking the box costs money right away unless the page says you can reuse the answer for free. Read Pockie’s reasons and check the numbers before you save the PDF.</li>
+        <li><b>Finish a report.</b> Choose Finance PDF or find Review finance PDF below the finance chat. Look for Decisions and next steps under actionable advice. Copy notes saves just that excerpt to your clipboard. Add to report inserts it for the current month and currency. Repeat as needed, edit the notes and optionally set a target. Finalize PDF and download it. This works without AI if you write your own notes.</li>
+      </ol>
+    </div>
+    <p><b>Privacy and costs.</b> AI messages, suggestion buttons and new Pockie forecasts use paid tokens. The chats are separate but share the same key. Clear chat &amp; key clears both chats and report drafts, leaving your records intact. Download plans and reports before refreshing.</p>
+    <p><b>Keep your work.</b> Save on this device keeps both tools’ records in this browser. Use Back up (.json) or Restore from JSON above the utility buttons. A restore replaces both lists. It does not include chats or the key.</p>
+  </details>
+</main>
+<script type="module" src="pocket-desk.js?v=25"></script>
+</body>
+</html>
