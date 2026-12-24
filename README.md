@@ -1,10 +1,16 @@
 # Pocket Desk Duo
 
-[Open Pocket Desk Duo](https://pocket-desk-duo.vercel.app/)
+**[Launch on GitHub Pages](https://tanxye.github.io/pocket-desk-duo/)** · **[Launch on Vercel](https://pocket-desk-duo.vercel.app/)**
+
+Plan your week, track spending and download reports for free.
+
+![Pocket Desk Duo in a desktop browser with the starter guide, Planner and Pockie's task summary](screenshots/duo-overview.png)
 
 Watch Pocket Desk Duo Demo Explainer: https://youtu.be/wPxVuTp38Ys
 
-Plan your week, track spending and download reports for free. Bring your own paid OpenAI API key if you want to chat with Pockie or ask for a spending forecast. These features need API credit and Responses write access. A ChatGPT subscription alone won't cover them.
+**Switching sites?** Each address keeps separate browser data. Use **Back up (.json)** on the first site and **Restore from JSON** on the other to move your records. Restoring replaces the destination records.
+
+Bring your own paid OpenAI API key if you want to chat with Pockie or ask for a spending forecast. These features need API credit and Responses write access. A ChatGPT subscription alone won't cover them.
 
 ## Planner
 
