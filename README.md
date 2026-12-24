@@ -18,8 +18,6 @@ Set your time zone, add deadlines and rank your tasks. **Quick summary** gives y
 
 ![Planner with three open tasks and a quick summary](screenshots/duo-planner.png)
 
-![Ranked tasks with estimates and due dates](screenshots/duo-ranked.png)
-
 Tell Pockie when you're free. Review the proposed times, then finalize your schedule to get a printable PDF and matching calendar file.
 
 | Ask Pockie for a plan | Review and download |
