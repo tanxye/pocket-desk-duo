@@ -1,12 +1,16 @@
 # Pocket Desk Duo
 
-**[Launch on GitHub Pages](https://tanxye.github.io/pocket-desk-duo/)** · **[Launch on Vercel](https://pocket-desk-duo.vercel.app/)**
-
-Plan your week, track spending and download reports for free.
-
-![Pocket Desk Duo in a desktop browser with the starter guide, Planner and Pockie's task summary](screenshots/duo-overview.png)
+Stanford CIPX 2026 Final Project (AI agent) completed using Python and Javascript.
 
 Watch Pocket Desk Duo Demo Explainer: https://youtu.be/wPxVuTp38Ys
+
+Stanford CIPX 2026 certificate: https://codeinplace.stanford.edu/cipx/certificate/b2fbps
+
+**[Launch on GitHub Pages](https://tanxye.github.io/pocket-desk-duo/)** · **[Launch on Vercel](https://pocket-desk-duo.vercel.app/)**
+
+About: Plan your week, track spending and download planner and finance reports in pdf format for free.
+
+![Pocket Desk Duo in a desktop browser with the starter guide, Planner and Pockie's task summary](screenshots/duo-overview.png)
 
 **Switching sites?** Each address keeps separate browser data. Use **Back up (.json)** on the first site and **Restore from JSON** on the other to move your records. Restoring replaces the destination records.
 
