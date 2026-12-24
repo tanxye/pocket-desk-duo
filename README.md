@@ -2,7 +2,29 @@
 
 [Open Pocket Desk Duo](https://pocket-desk-duo.vercel.app/)
 
-Manage tasks and monthly spending locally without an API key. For optional AI chat and adjusted forecasts with GPT-6 Luna through the OpenAI Responses API, each person supplies their own OpenAI Platform secret key with Responses write access and available API credit. A ChatGPT subscription or an agent ID alone cannot authorize requests. There is no shared key, database, account system or paid hosting dependency.
+Plan your week, track spending and download reports for free. Bring your own paid OpenAI API key if you want to chat with Pockie or ask for a spending forecast. These features need API credit and Responses write access. A ChatGPT subscription alone won't cover them.
+
+## Planner
+
+Set your time zone, add deadlines and rank your tasks. **Quick summary** gives you a free recap you can copy.
+
+![Planner with three open tasks and a quick summary](screenshots/duo-planner.png)
+
+![Ranked tasks with estimates and due dates](screenshots/duo-ranked.png)
+
+Tell Pockie when you're free. Review the proposed times, then finalize your schedule to get a printable PDF and matching calendar file.
+
+| Ask Pockie for a plan | Review and download |
+| --- | --- |
+| ![Example chat about preparing a class talk](screenshots/duo-chat.png) | ![Two evening sessions for slides and practice](screenshots/duo-times.png) |
+
+## Finance tracker
+
+Choose your currency and a monthly budget. Log purchases to see where your money went and how much you have left.
+
+![Monthly budget, spending by category and remaining balance](screenshots/duo-finance.png)
+
+The screenshots use fictional records and a simulated chat. Costs shown are examples.
 
 ## Sample reports
 
@@ -11,16 +33,6 @@ Both examples use fictional data and the same PDF exporters as the web app.
 | [Schedule planner PDF](pocket-desk-planner-sample.pdf) | [Finance tracker PDF](pocket-desk-finance-sample.pdf) |
 | --- | --- |
 | A two-week Python project with daily milestones, time blocks and completion checkboxes. | Monthly expenses, budget pace, six months of spending and goals for the next review. |
-
-## Run locally
-
-From this folder with Python 3.10 or newer, run
-
-    python -m http.server 8765 --bind 127.0.0.1 --directory docs
-
-Open http://127.0.0.1:8765/ in a current browser. Use HTTP locally and HTTPS for public deployments. Opening index.html by double-clicking will fail to load modules. Press Ctrl+C to stop the server.
-
-For the terminal version run 'python pocket_desk_cli.py'. Select 1 or 2. The program uses OPENAI_API_KEY if set or prompts privately on first use. Run in a real terminal that supports hidden input. Type exit to quit. No pip install is needed.
 
 ## Use the web app
 
@@ -47,7 +59,7 @@ Select Paid in on the expense form to record foreign purchases. The browser requ
 1. In Finance tracker, choose a month and check the currency, expenses and budget. Search filters do not limit the PDF.
 2. If you used chat, ask Pockie to recap the goals and next steps you agreed on. Choose **Add to report** under **Decisions and next steps** on an actionable reply, then check **Review finance PDF** below chat. Repeat for other replies. The **Finance PDF** shortcut on the dashboard takes you to the same section. You can write your own notes without an API key.
 3. Edit the selected notes and check any numbers from chat. Optionally enter a spending target for next month. This compares the target with recorded spending without changing the saved budget. Drafts are separate by month and currency and last until refresh or Clear chat & key.
-4. Choose the free average or enter upcoming changes and relevant chat decisions for Pockie. Read the estimated USD cost before checking **Include Pockie?s forecast**. Checking immediately sends one paid request unless a matching forecast is available in this tab. OpenAI receives up to six monthly totals, the six largest categories per month with totals, the average, dates, currency, optional spending target and forecast context. The app does not automatically send raw transactions, report notes or chat history for forecasting.
+4. Choose the free average or enter upcoming changes and relevant chat decisions for Pockie. Read the estimated USD cost before checking **Include Pockie's forecast**. Checking immediately sends one paid request unless a matching forecast is available in this tab. OpenAI receives up to six monthly totals, the six largest categories per month with totals, the average, dates, currency, optional spending target and forecast context. The app does not automatically send raw transactions, report notes or chat history for forecasting.
 5. Review the adjustment, scenario range, explanation and suggested action. Pocket Desk Duo checks the amounts and calculates the adjusted total locally. The range is illustrative and the model can be wrong. Input changes require a new selection. Matching results are reusable until refresh or Clear chat & key. An unsuccessful request can still incur token costs.
 6. Choose **Finalize PDF**, then **Download PDF**. The browser draws the charts locally and includes only the notes you approved. The finance report module loads on demand. The PDF uses image-based A4 pages.
 
@@ -71,20 +83,16 @@ For example, add a course with a two-week estimate and a deadline. Tell Planner 
 
 The app estimates USD costs locally. A preview assumes one uncached request with roughly 3.5 UTF-8 bytes per input token and 250 output tokens. Actual length and tool calls vary. Completed replies use OpenAI's reported usage across requests, including cache reads and writes where available. Missing usage is marked unavailable or partial. Estimates use [GPT-6 Luna standard pricing](https://developers.openai.com/api/docs/pricing) checked on 2026-12-23. Update docs/openai-costs.js if rates or models change. Check your OpenAI billing dashboard for actual charges.
 
-The app sends AI requests directly to https://api.openai.com/v1/responses. It never writes keys or chats to local storage or backups. Clear chat & key removes both conversations and the key while preserving records. Refresh also clears the key. Anyone using this profile can see saved records. Use a dedicated site origin without other apps. Browser extensions, developer tools, compromised deployments or a password manager can expose keys. Prefer the local CLI for sensitive use. Only use trusted deployments. Never put secrets in records, messages, Git, builds or hosting settings.
+The app sends AI requests directly to https://api.openai.com/v1/responses. It never writes keys or chats to local storage or backups. Clear chat & key removes both conversations and the key while preserving records. Refresh also clears the key. Anyone using this profile can see saved records. Browser extensions, developer tools or a password manager can expose keys. Never put secrets in records, messages or Git.
 
 Chat may send recent messages and tool results including open tasks or spending by category to OpenAI. Requests set store=false, which does not guarantee zero provider retention. The web app keeps up to three shortened prior exchanges in model context. Manual changes reset that context for the affected agent. Restate older details as needed. Each turn can make up to five requests capped at 800 output tokens each. Inputs are billed too. Large tool results are shortened and completion is blocked for a truncated task list. Check records before retrying if a turn stops midway. AI decisions can be wrong.
 
 The separate Python CLI keeps its original session-only lists, full conversation and 1200-token output cap. It does not read browser data.
-
-## Deployment
-
-Run `vercel --prod` from a linked local project to publish updates. Vercel serves the static files in `docs/` using `vercel.json`. No build command, server or shared OpenAI key is required. For a separate deployment, import a fork into Vercel with the repository root as the project directory and use the Other preset.
-
-The interface takes visual inspiration from [Hallmark's Halftone theme](https://www.usehallmark.com/themes/halftone/). The bundled Ultra typeface is distributed under its [Apache 2.0 license](docs/ultra-license.txt).
 
 ## Implementation and offline checks
 
 openai_client.py implements call_gpt. pocket_desk_cli.py and docs/agent-runtime.js implement the final milestone loop using the shared personalities and JSON tool descriptions in docs/pockie-agents.json. The earlier text commands are superseded by JSON. The two runtimes validate parameters, allow only registered functions, return tool results, and require a fresh list before completion.
 
 Run 'python -m unittest' and 'node test_pocket_desk_web.mjs' (Node 22.12+). Tests simulate API replies without spending credits.
+
+The bundled Ultra typeface is distributed under the [Apache 2.0 license](docs/ultra-license.txt).
