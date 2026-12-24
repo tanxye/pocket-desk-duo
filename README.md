@@ -1,6 +1,6 @@
 # Pocket Desk
 
-[Open Pocket Desk](https://pocket-desk-two.vercel.app/)
+[Open Pocket Desk](https://pocket-desk-duo.vercel.app/)
 
 Manage tasks and monthly spending locally without an API key. For optional AI chat and adjusted forecasts with GPT-6 Luna through the OpenAI Responses API, each person supplies their own OpenAI Platform secret key with Responses write access and available API credit. A ChatGPT subscription or an agent ID alone cannot authorize requests. There is no shared key, database, account system or paid hosting dependency.
 
