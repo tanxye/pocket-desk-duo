@@ -2,6 +2,8 @@
 
 [Open Pocket Desk Duo](https://pocket-desk-duo.vercel.app/)
 
+[![Pocket Desk Duo Explainer](https://youtube.com)](https://youtu.be/wPxVuTp38Ys)
+
 Plan your week, track spending and download reports for free. Bring your own paid OpenAI API key if you want to chat with Pockie or ask for a spending forecast. These features need API credit and Responses write access. A ChatGPT subscription alone won't cover them.
 
 ## Planner
