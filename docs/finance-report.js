@@ -1,4 +1,4 @@
-import {printTheme} from "./pdf-theme.js";
+import {printTheme} from "./pdf-theme.js?v=26";
 import {spending,validDate,today} from "./desk-records.js?v=19";
 import {money} from "./currency-converter.js?v=12";
 import {pdfDocument} from "./pdf-pages.js";
@@ -75,7 +75,7 @@ export async function financePdf(report,notes="",target=0,includeForecast=false,
   const notePages=[lines.slice(0,13)];
   for(let i=13;i<lines.length;i+=32)notePages.push(lines.slice(i,i+32));
   async function finish(){
-    footer("Pocket Desk   /   "+asOf+"   /   "+home,pages.length+1,1+notePages.length+Number(!!forecast)+Number(!!ai));
+    footer("Pocket Desk Duo   /   "+asOf+"   /   "+home,pages.length+1,1+notePages.length+Number(!!forecast)+Number(!!ai));
     const image=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.92));
     if(!image || image.type!=="image/jpeg")throw Error("Could not render PDF.");
     pages.push(image);

@@ -71,8 +71,8 @@ function download(content,filename,type) {
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),10000);
 }
-$("backup").onclick=()=>download(JSON.stringify(data,null,2),"pocket-desk-planner-and-finance-tracker-"+today()+".json","application/json");
-$("export").onclick=()=>download(csv(data,planner),"pocket-desk-"+(planner?"planner-tasks-":"finance-tracker-expenses-")+today()+".csv","text/csv");
+$("backup").onclick=()=>download(JSON.stringify(data,null,2),"pocket-desk-duo-planner-and-finance-tracker-"+today()+".json","application/json");
+$("export").onclick=()=>download(csv(data,planner),"pocket-desk-duo-"+(planner?"planner-tasks-":"finance-tracker-expenses-")+today()+".csv","text/csv");
 $("restore").onclick=()=>$("file").click();
 $("file").onchange=async()=>{
   const file=$("file").files[0];
@@ -80,7 +80,7 @@ $("file").onchange=async()=>{
   if(!file)return;
   let replacement;
   try {replacement=restore(await file.text())}
-  catch {return alert("Invalid Pocket Desk backup. No data was changed.")}
+  catch {return alert("Invalid Pocket Desk Duo backup. No data was changed.")}
   if(busy || !confirm("Restore "+file.name+"? This replaces all records with "+replacement.tasks.length+" tasks, "+replacement.expenses.length+" expenses and "+Object.keys(replacement.budgets).length+" budgets ("+replacement.home+"). Chat and key will be cleared. Back up first if needed."))return;
   Object.assign(data,replacement);
   loadLocation();
@@ -90,7 +90,7 @@ $("file").onchange=async()=>{
   select(planner);
 };
 $("erase").onclick=()=>{
-  if(!confirm("Erase all records, budgets, chats and the key from Pocket Desk on this browser? This cannot be undone."))return;
+  if(!confirm("Erase all records, budgets, chats and the key from Pocket Desk Duo on this browser? This cannot be undone."))return;
   if(saved!==null && !persist(true))return;
   $("save").checked=false;
   Object.assign(data,empty());
@@ -769,11 +769,11 @@ $("finalFinance").onclick=async()=>{
     return;
   }
   const revision=++reportRevision;
-  const name="pocket-desk-finance-tracker-"+reportKey()+".pdf";
+  const name="pocket-desk-duo-finance-tracker-"+reportKey()+".pdf";
   $("finalFinance").disabled=true;
   $("reportStatus").textContent="Preparing charts and notes…";
   try {
-    const {financePdf,reportData}=await import("./finance-report.js?v=25");
+    const {financePdf,reportData}=await import("./finance-report.js?v=26");
     if(revision!==reportRevision)return;
     const pdf=await financePdf(reportData(data,month),notes,target,$("includeForecast").checked,activeForecast);
     if(revision!==reportRevision)return;
@@ -823,10 +823,10 @@ function reviewSchedule(events,approved=false) {
     info.textContent="Preparing both downloads…";
     try {
       const ics=calendar(events);
-      const {schedulePdf}=await import("./schedule-pdf.js?v=25");
+      const {schedulePdf}=await import("./schedule-pdf.js?v=26");
       const pdf=await schedulePdf(events,zone,location);
       if(!panel.isConnected)return;
-      const filename="pocket-desk-planner-"+plannerDay();
+      const filename="pocket-desk-duo-planner-"+plannerDay();
       heading.textContent="Finalized schedule · "+events.length+" session"+(events.length===1?"":"s");
       info.textContent="Save the printable PDF or import the .ics file into your calendar. Downloading does not add events automatically.";
       controls.replaceChildren(

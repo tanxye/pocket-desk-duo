@@ -67,7 +67,7 @@ function fold(line) {
 }
 export function calendar(events) {
   if(!events.length)throw Error("No dated events.");
-  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pocket Desk//Planner//EN","CALSCALE:GREGORIAN"];
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pocket Desk Duo//Planner//EN","CALSCALE:GREGORIAN"];
   const now=stamp(new Date());
   for(const event of events) {
     const title=event.title.replace(/[\\;,]/g,"\\$&").replace(/\r\n?|\n/g,"\\n");

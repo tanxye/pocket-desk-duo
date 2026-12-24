@@ -1,4 +1,4 @@
-import {printTheme} from "./pdf-theme.js";
+import {printTheme} from "./pdf-theme.js?v=26";
 import {pdfDocument} from "./pdf-pages.js";
 // One A4 page at a time. Browser font rendering supports names in the user's
 // language without sending private task text to a font or document service.
@@ -71,7 +71,7 @@ export async function schedulePdf(events,zone,location="") {
       lines.forEach((line,k)=>text(line,602,y+44+36*k,28,ink,600,455));
       ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(1090,y+31,30,30);
     }
-    footer("Pocket Desk   /   Planner",index+1,pages.length);
+    footer("Pocket Desk Duo   /   Planner",index+1,pages.length);
     const image=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.94));
     if(!image || image.type!=="image/jpeg")throw Error("Could not render PDF.");
     images.push(image);

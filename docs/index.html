@@ -3,16 +3,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.openai.com https://api.frankfurter.dev; base-uri 'none'; form-action 'none'">
-<title>Pocket Desk | Tasks and spending</title>
-<link rel="stylesheet" href="pocket-desk.css?v=24">
+<title>Pocket Desk Duo | Tasks and spending</title>
+<link rel="stylesheet" href="pocket-desk.css?v=26">
 <body>
 <header>
-  <strong><i aria-hidden="true">✳</i>Pocket Desk</strong>
+  <strong><i aria-hidden="true">✳</i>Pocket Desk Duo</strong>
   <a href="#assistant" class="chatJump">✦ Chat with Pockie</a>
   <button id="reset">Clear chat &amp; key</button>
 </header>
   <section id="guide" aria-labelledby="guideTitle">
-    <h2 id="guideTitle">How to use Pocket Desk</h2>
+    <h2 id="guideTitle">How to use Pocket Desk Duo</h2>
     <p>Planner and Finance tracker work independently. Both are free to use. AI chat and Pockie forecasts require your own paid OpenAI API key.</p>
     <div class="starts">
       <div id="plannerStart">
@@ -43,9 +43,9 @@
 <details class="backupHelp">
   <summary>How to back up and restore your records</summary>
   <ol>
-    <li>Choose <b>Back up (.json)</b>. Look in Downloads or Files for <b>pocket-desk-planner-and-finance-tracker-YYYY-MM-DD.json</b>. This private file holds tasks, expenses, budgets, currency settings and saved rates.</li>
+    <li>Choose <b>Back up (.json)</b>. Look in Downloads or Files for <b>pocket-desk-duo-planner-and-finance-tracker-YYYY-MM-DD.json</b>. This private file holds tasks, expenses, budgets, currency settings and saved rates.</li>
     <li>Keep the file somewhere safe. To switch devices, transfer it to your other device. Back up any current records there first.</li>
-    <li>Open Pocket Desk, choose <b>Restore from JSON</b> and select the file. Review the counts before confirming. Restore replaces your records, clears chat and removes the key. It does not merge lists.</li>
+    <li>Open Pocket Desk Duo, choose <b>Restore from JSON</b> and select the file. Review the counts before confirming. Restore replaces your records, clears chat and removes the key. It does not merge lists.</li>
     <li>Turn on <b>Save on this device</b> to keep the restored records after refresh. CSV is for spreadsheets and cannot restore your data.</li>
   </ol>
 </details>
@@ -103,7 +103,7 @@
 </section>
   <section aria-label="Chat" id="assistant" class="assistant">
   <div class="chatHead">
-    <img class="avatar" src="pockie.svg?v=24" alt="" width="50" height="50">
+    <img class="avatar" src="pockie.svg?v=26" alt="" width="50" height="50">
     <div><span class="eyebrow">POCKIE · AI ASSISTANT</span><h2 id="agent">Pockie, your planner</h2></div>
   </div>
   <button id="quick" class="primary">Start here · Quick summary (free)</button>
@@ -121,7 +121,7 @@
   <div class="access">
     <label for="key">AI chat and Pockie forecasts require your OpenAI API key</label>
     <input id="key" type="password" placeholder="Paste your full sk- key here" autocomplete="off" spellcheck="false" aria-describedby="privacy">
-    <p id="privacy">Pocket Desk never saves it. Each AI request sends it directly to OpenAI with relevant chat and records. Usage is billed to your key. Decline browser prompts to save it.</p>
+    <p id="privacy">Pocket Desk Duo never saves it. Each AI request sends it directly to OpenAI with relevant chat and records. Usage is billed to your key. Decline browser prompts to save it.</p>
   </div>
   <div class="conversation" id="conversation">
     <div id="chat" role="log" aria-label="Chat messages" tabindex="0"></div>
@@ -204,6 +204,6 @@
     <p><b>Keep your work.</b> Save on this device keeps both tools’ records in this browser. Use Back up (.json) or Restore from JSON above the utility buttons. A restore replaces both lists. It does not include chats or the key.</p>
   </details>
 </main>
-<script type="module" src="pocket-desk.js?v=25"></script>
+<script type="module" src="pocket-desk.js?v=26"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Pocket Desk, inspired by Hallmark's Halftone theme. */
+/* Pocket Desk Duo, inspired by Hallmark's Halftone theme. */
 @font-face{
   font-family:Ultra;
   src:url("./ultra-latin.woff2") format("woff2");
@@ -175,7 +175,7 @@ blockquote{font:italic 16px/1.45 Georgia;margin:10px 0;padding:8px 12px;border-l
 
 .avatar{width:54px;height:54px;display:block;border-radius:50%;background:none}
 #chat .answer{position:relative;margin-left:48px;max-width:calc(100% - 48px);min-width:min(110px,65%)}
-#chat .answer::after{content:"";position:absolute;left:-48px;top:0;background:url("./pockie.svg?v=24") center/contain no-repeat;width:40px;height:40px}
+#chat .answer::after{content:"";position:absolute;left:-48px;top:0;background:url("./pockie.svg?v=26") center/contain no-repeat;width:40px;height:40px}
 #chat .answer::before{font-size:14px;letter-spacing:0}
 #summaryText{white-space:pre-wrap;max-height:215px;overflow:auto}
 #copySummary{margin-top:10px;min-height:44px}
@@ -354,7 +354,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 #forecastCost,.revision{border-radius:0;outline:1px solid var(--deep);outline-offset:-1px}
 ::selection{background:var(--ink);color:var(--paper)}
 @media(max-width:560px){.chatHead::after{width:max(0px,100% - 355px)}}
-@media(max-width:700px){#guide::after{width:calc(100% - 315px)}}
+@media(max-width:700px){#guide::after{width:calc(100% - 375px)}}
 @media(max-width:390px){.chatHead::after{width:10px}}
 
 @media(max-width:560px){header strong,#agent{font-family:var(--compact)}}

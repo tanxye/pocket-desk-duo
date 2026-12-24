@@ -35,10 +35,10 @@ export async function printTheme(ctx) {
       ctx.rotate(Math.PI/4);
     }
     ctx.restore();
-    headline("Pocket Desk",137,69,36,270);
+    headline("Pocket Desk Duo",137,69,35,270);
     ctx.font="600 25px "+body;
     ctx.fillStyle=muted;
-    ctx.fillText("/   "+section,365,68,295);
+    ctx.fillText("/   "+section,432,68,220);
     ctx.textAlign="right";
     ctx.fillText(detail,1168,68,500);
     const width=headline(title,72,176,84,935,deep);
