@@ -1,5 +1,8 @@
 // Use the same local typeface and CSS colours as the dashboard.
 export async function printTheme(ctx) {
+  const brand=new Image();
+  brand.src=new URL("./duo.svg",import.meta.url).href;
+  await brand.decode();
   const css=getComputedStyle(document.documentElement);
   const color=name=>css.getPropertyValue("--"+name).trim();
   const ink=color("ink"),spot=color("spot"),deep=color("deep"),muted=color("muted");
@@ -24,17 +27,7 @@ export async function printTheme(ctx) {
   function header(section,title,detail){
     ctx.save();
     rect(0,0,1240,1754,paper);
-    ctx.fillStyle=spot;
-    ctx.beginPath();
-    ctx.arc(97,59,25,0,2*Math.PI);
-    ctx.fill();
-    ctx.save();
-    ctx.translate(97,59);
-    for(let i=0;i<4;i++){
-      rect(-16,-1.8,32,3.6,paper);
-      ctx.rotate(Math.PI/4);
-    }
-    ctx.restore();
+    ctx.drawImage(brand,72,34,50,50);
     headline("Pocket Desk Duo",137,69,35,270);
     ctx.font="600 25px "+body;
     ctx.fillStyle=muted;

@@ -1,4 +1,4 @@
-import {printTheme} from "./pdf-theme.js?v=26";
+import {printTheme} from "./pdf-theme.js?v=27";
 import {spending,validDate,today} from "./desk-records.js?v=19";
 import {money} from "./currency-converter.js?v=12";
 import {pdfDocument} from "./pdf-pages.js";

@@ -8,6 +8,7 @@ __pycache__/
 *.key
 .DS_Store
 Thumbs.db
+/Pocket Desk Duo Demo/
 # Private Pocket Desk backups and user exports
 pocket-desk-*.json
 pocket-desk-*.pdf

@@ -1,4 +1,4 @@
-import {printTheme} from "./pdf-theme.js?v=26";
+import {printTheme} from "./pdf-theme.js?v=27";
 import {pdfDocument} from "./pdf-pages.js";
 // One A4 page at a time. Browser font rendering supports names in the user's
 // language without sending private task text to a font or document service.

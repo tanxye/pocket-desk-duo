@@ -81,7 +81,8 @@ $("file").onchange=async()=>{
   let replacement;
   try {replacement=restore(await file.text())}
   catch {return alert("Invalid Pocket Desk Duo backup. No data was changed.")}
-  if(busy || !confirm("Restore "+file.name+"? This replaces all records with "+replacement.tasks.length+" tasks, "+replacement.expenses.length+" expenses and "+Object.keys(replacement.budgets).length+" budgets ("+replacement.home+"). Chat and key will be cleared. Back up first if needed."))return;
+  const counts="Tasks: "+replacement.tasks.length+" · Expenses: "+replacement.expenses.length+" · Budgets: "+Object.keys(replacement.budgets).length+" ("+replacement.home+")";
+  if(busy || !confirm("Restore "+file.name+"?\n"+counts+"\nThis replaces all records and clears the chat and API key. Back up first if needed."))return;
   Object.assign(data,replacement);
   loadLocation();
   persist();
@@ -773,7 +774,7 @@ $("finalFinance").onclick=async()=>{
   $("finalFinance").disabled=true;
   $("reportStatus").textContent="Preparing charts and notes…";
   try {
-    const {financePdf,reportData}=await import("./finance-report.js?v=26");
+    const {financePdf,reportData}=await import("./finance-report.js?v=27");
     if(revision!==reportRevision)return;
     const pdf=await financePdf(reportData(data,month),notes,target,$("includeForecast").checked,activeForecast);
     if(revision!==reportRevision)return;
@@ -823,7 +824,7 @@ function reviewSchedule(events,approved=false) {
     info.textContent="Preparing both downloads…";
     try {
       const ics=calendar(events);
-      const {schedulePdf}=await import("./schedule-pdf.js?v=26");
+      const {schedulePdf}=await import("./schedule-pdf.js?v=27");
       const pdf=await schedulePdf(events,zone,location);
       if(!panel.isConnected)return;
       const filename="pocket-desk-duo-planner-"+plannerDay();
